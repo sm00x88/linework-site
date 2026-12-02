@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linework · Programme the project. Manage the studio.</title>
+<meta name="description" content="Linework is simple planning and resourcing software for design studios: programme each job, see every person across every job, and know which fees are burning too fast. One-off licence, no subscription.">
+<meta property="og:title" content="Linework · Programme the project. Manage the studio.">
+<meta property="og:description" content="Simple planning and resourcing software for design studios. One-off licence, no subscription.">
+<meta property="og:image" content="https://lineworkstudio.co.uk/img/studio.webp">
+<meta property="og:url" content="https://lineworkstudio.co.uk/">
+<link rel="icon" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2b32;--ink-2:#4a5a64;--muted:#6b7b85;--line:#dfe5e9;--paper:#f3f6f8;--paper-2:#e8eef2;--accent:#547a96;--accent-dark:#3f6079;--accent-soft:#e3ecf2;--red:#b5483a;--radius:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-dark)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* Header */
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:40px;height:32px}
+.brand span{font-weight:500;letter-spacing:.24em;font-size:19px}
+nav.links{display:flex;gap:26px;align-items:center}
+nav.links a{color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500}
+nav.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:background .15s,border-color .15s}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:#c5d0d7}
+nav.links .btn{padding:9px 16px;color:#fff}
+/* Hero */
+.hero{padding:84px 0 40px;background:linear-gradient(180deg,#fff 0,var(--paper) 100%)}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 18px;font-weight:700;max-width:16ch}
+.lead{font-size:clamp(17px,1.9vw,20px);color:var(--ink-2);max-width:60ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.shot{border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 1px 2px rgba(31,43,50,.05),0 18px 50px -20px rgba(31,43,50,.28);overflow:hidden;background:#fff}
+.hero .shot{margin-top:52px}
+/* Sections */
+section{padding:88px 0}
+section.alt{background:var(--paper)}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.015em;margin:10px 0 14px;font-weight:700}
+h3{font-size:21px;margin:0 0 8px;line-height:1.3}
+.intro{max-width:62ch;color:var(--ink-2);font-size:18px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.card .q{font-size:19px;line-height:1.45;color:var(--ink);margin:6px 0 14px;font-weight:500}
+.card ul{margin:0;padding-left:20px;color:var(--ink-2)}
+.card li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:99px}
+.feature{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;margin-top:72px}
+.feature.flip{grid-template-columns:7fr 5fr}
+.feature.flip .text{order:2}
+.feature p{color:var(--ink-2);margin:0 0 10px}
+.feature .small{font-size:14px;color:var(--muted)}
+.studios{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.studios span{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-weight:500;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.grid3 .card{padding:26px}
+.grid3 p{margin:0;color:var(--ink-2)}
+.isnt{display:flex;gap:10px;align-items:baseline}
+.isnt b{color:var(--red)}
+/* Pricing */
+.price{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:44px;align-items:stretch}
+.price .card h3{font-size:24px}
+.ticks{list-style:none;padding:0;margin:16px 0 0}
+.ticks li{padding-left:28px;position:relative;margin:10px 0;color:var(--ink-2)}
+.ticks li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.soon{display:flex;flex-direction:column;justify-content:center;background:var(--ink);color:#fff;border-color:var(--ink)}
+.soon p{color:#c9d4da;margin:8px 0 20px}
+.soon .btn.primary{background:#fff;color:var(--ink);align-self:flex-start}
+.soon .btn.primary:hover{background:var(--paper-2)}
+/* Contact + footer */
+.contact{text-align:center}
+.contact .intro{margin:0 auto 28px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+/* Phones */
+@media (max-width:860px){
+ nav.links a:not(.btn){display:none}
+ .two,.grid3,.price{grid-template-columns:1fr}
+ .feature,.feature.flip{grid-template-columns:1fr;gap:24px;margin-top:56px}
+ .feature.flip .text{order:0}
+ section{padding:64px 0}
+ .hero{padding:52px 0 28px}
+}
+@media (max-width:420px){.wrap{padding:0 16px}.brand span{font-size:16px;letter-spacing:.2em}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+ <a class="brand" href="#" aria-label="Linework home">
+  <svg viewBox="18 7 115 90" aria-hidden="true"><path d="M28 12V91" fill="none" stroke="currentColor" stroke-width="5"/><rect x="28" y="26" width="48" height="10" rx="1" fill="currentColor"/><rect x="43" y="42" width="45" height="10" rx="1" fill="#263944"/><rect x="58" y="58" width="47" height="10" rx="1" fill="#667d90"/><path d="M28 80H118" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="121" cy="80" r="7" fill="currentColor"/></svg>
+  <span>LINEWORK</span>
+ </a>
+ <nav class="links" aria-label="Main">
+  <a href="#how">How it works</a><a href="#studios">Who it’s for</a><a href="#pricing">Pricing</a>
+  <a class="btn primary" href="#contact">Get in touch</a>
+ </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <div class="kicker">For design studios</div>
+ <h1>Programme the project. Manage the studio.</h1>
+ <p class="lead">Linework is planning software for design studios. Programme every job in half days, see every person across every job, and know which fees are burning too fast. Simple enough to use without a manual.</p>
+ <div class="cta">
+  <a class="btn primary" href="#contact">Register your interest</a>
+  <a class="btn ghost" href="https://github.com/sm00x88/Datum-updates/raw/main/downloads/Linework-User-Guide.pdf">Read the user guide (PDF)</a>
+ </div>
+ <p class="note">Windows and Mac. Runs on your own computers. One-off licence, no subscription.</p>
+ <div class="shot"><img src="img/studio.webp" width="2160" height="1140" alt="Linework Studio: the whole team across the next eight weeks, showing who is free and who is over-booked"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="kicker">Two parts, one team</div>
+ <h2>Every job planned. Every person in view.</h2>
+ <p class="intro">Linework has two parts that share one team, so a change in one shows up in the other.</p>
+ <div class="two">
+  <div class="card">
+   <span class="tag">Linework Project</span>
+   <p class="q">“How are we going to deliver this project?”</p>
+   <ul><li>Tasks and milestones to the half day (AM / PM)</li><li>Linked tasks that move together</li><li>Who does what, and what it costs</li><li>Baseline against actual, and a clean PDF programme</li></ul>
+  </div>
+  <div class="card">
+   <span class="tag">Linework Studio</span>
+   <p class="q">“How are we going to deliver all our projects with the people we’ve got?”</p>
+   <ul><li>Your team, rates, leave and office closures in one place</li><li>Who’s free, who’s over-booked, and when</li><li>Every deadline and the fee pipeline</li><li>Move work between people and see the effect</li></ul>
+  </div>
+ </div>
+
+ <div class="feature">
+  <div class="text">
+   <span class="tag">Plan</span>
+   <h3>A programme in minutes</h3>
+   <p>Start from a template (planning application, RIBA stages, interiors, landscape, brand and graphics) or a copy of a past job, then drag tasks into place. Linework knows UK bank holidays, your office closures and everyone’s leave.</p>
+   <p class="small">Export a tidy PDF for the client, with your practice logo at the top.</p>
+  </div>
+  <div class="shot"><img src="img/programme-chart.webp" loading="lazy" width="2160" height="1140" alt="A Linework programme: tasks, milestones and who is doing what, week by week"></div>
+ </div>
+
+ <div class="feature flip">
+  <div class="text">
+   <span class="tag">Resource</span>
+   <h3>See a busy week coming, and fix it</h3>
+   <p>A red box means someone has more work than time that week. Click it to see what the week is made of and who has time free, then hand tasks over in a few clicks. You can undo it.</p>
+  </div>
+  <div class="shot"><img src="img/week-pop.webp" loading="lazy" width="1365" height="875" alt="What a busy week is made of, biggest job first, with who has time free"></div>
+ </div>
+
+ <div class="feature">
+  <div class="text">
+   <span class="tag">Fees</span>
+   <h3>Are our jobs burning through their fees too fast?</h3>
+   <p>Every live job side by side, worst first, with a plain answer: on pace, a little fast, or burning too fast. Look back to any day, or print it for the Monday meeting.</p>
+   <p class="small">Planning figures to help you quote and steer. Not accounts.</p>
+  </div>
+  <div class="shot"><img src="img/fees.webp" loading="lazy" width="2160" height="957" alt="Linework Fees: each live job's budget, spent so far, progress and pace"></div>
+ </div>
+
+ <div class="feature flip">
+  <div class="text">
+   <span class="tag">Share</span>
+   <h3>The week on one page</h3>
+   <p>A weekly resource sheet, day by day, ready to print or pin up. One computer in the office can host the studio so everyone works on the same plan, on your own network.</p>
+  </div>
+  <div class="shot"><img src="img/weekly.webp" loading="lazy" width="2160" height="960" alt="The weekly resource sheet: each person's week, day by day"></div>
+ </div>
+</div></section>
+
+<section class="alt" id="studios"><div class="wrap">
+ <div class="kicker">Who it’s for</div>
+ <h2>Made for design studios. Any kind.</h2>
+ <p class="intro">Built by a designer, for anyone who plans creative work around a small team and a deadline.</p>
+ <div class="studios"><span>Architecture</span><span>Interior design</span><span>Landscape</span><span>Graphic and brand</span><span>Product design</span><span>Planning consultants</span><span>Visualisation and CGI</span></div>
+ <div class="grid3">
+  <div class="card"><h3>Simple on purpose</h3><p>Usable without reading the guide. If a feature makes things harder, it doesn’t go in.</p></div>
+  <div class="card"><h3 class="isnt">Not timesheets. Not accounts.</h3><p>Linework plans the work. It won’t ask your team to log every hour, and it doesn’t try to be your bookkeeping.</p></div>
+  <div class="card"><h3>Your data stays with you</h3><p>Linework runs on your own computers and your office network. There’s no cloud account to sign up to.</p></div>
+ </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+ <div class="kicker">Pricing</div>
+ <h2>Buy it once.</h2>
+ <p class="intro">No subscription. A licence is yours to keep, and it covers the people who sign in, not everyone you plan work for.</p>
+ <div class="price">
+  <div class="card">
+   <h3>One-off licence</h3>
+   <ul class="ticks">
+    <li>Linework Project and Linework Studio together</li>
+    <li>Windows and Mac</li>
+    <li>A year of updates included, then renew only if you want the newer versions</li>
+    <li>Plan work for people who never open Linework, at no extra cost</li>
+    <li>A free 30-day trial</li>
+   </ul>
+  </div>
+  <div class="card soon">
+   <h3>Prices coming soon</h3>
+   <p>Linework is in its final round of testing. If you’d like to be one of the first studios to use it, get in touch.</p>
+   <a class="btn primary" href="#contact">Get in touch</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="alt contact" id="contact"><div class="wrap">
+ <div class="kicker">Get in touch</div>
+ <h2>See if Linework suits your studio.</h2>
+ <p class="intro">Tell us a little about your studio and we’ll be in touch.</p>
+ <a class="btn primary" href="mailto:hello@lineworkstudio.co.uk?subject=Linework">hello@lineworkstudio.co.uk</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>Linework is made by Ruby Software Systems. © 2026 Sam Francis. All rights reserved.</span>
+ <span>Linework was called DATUM until version 1.5. · <a href="https://github.com/sm00x88/Datum-updates/raw/main/downloads/Linework-User-Guide.pdf">User guide</a></span>
+</div></footer>
+</body>
+</html>
