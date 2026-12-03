@@ -22,7 +22,7 @@ HEADER = f'''<header class="top"><div class="wrap">
  <a class="brand" href="/" aria-label="Linework home">{LOGO_SVG}<span>LINEWORK</span></a>
  <nav class="links" aria-label="Main">
   <a href="/#how">How it works</a><a href="/#studios">Who it’s for</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/#faq">FAQ</a>
-  <a class="btn primary" href="/#contact">Get in touch</a>
+  <a class="btn primary" href="/#contact">Join the launch list</a>
  </nav>
 </div></header>'''
 
@@ -31,7 +31,7 @@ FOOTER = f'''<footer><div class="wrap">
   <div><h4>Who it’s for</h4><a href="/architects/">Architects</a><a href="/interior-designers/">Interior designers</a><a href="/landscape-architects/">Landscape architects</a><a href="/graphic-design-studios/">Graphic and brand studios</a></div>
   <div><h4>Guides</h4><a href="/free-programme-template/">Free programme template</a><a href="/resource-planning/">Resource planning</a><a href="/guides/architecture-project-programme/">Architecture programmes</a><a href="/guides/staff-capacity-planning/">Staff capacity</a><a href="/guides/fee-burn/">Fee burn</a><a href="/guides/half-day-planning/">Planning in half days</a></div>
   <div><h4>Compare</h4><a href="/compare/spreadsheets/">vs a spreadsheet</a><a href="/compare/resource-guru/">vs Resource Guru</a><a href="/compare/float/">vs Float</a><a href="/compare/monday/">vs monday.com</a><a href="/compare/monograph/">vs Monograph</a></div>
-  <div><h4>Linework</h4><a href="/about/">About</a><a href="/no-subscription/">No subscription</a><a href="{GUIDE}">User guide (PDF)</a><a href="mailto:{EMAIL}">Get in touch</a></div>
+  <div><h4>Linework</h4><a href="/about/">About</a><a href="/no-subscription/">No subscription</a><a href="{GUIDE}">User guide (PDF)</a><a href="mailto:{EMAIL}">Get in touch</a><a href="/privacy/">Privacy</a></div>
  </div>
  <div class="foot-legal"><span>© 2026 Ruby Software Systems. All rights reserved.</span><span>Linework was called DATUM until version 1.5.</span></div>
 </div></footer>'''
@@ -41,7 +41,7 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Ruby Software Sy
 APP = {"@type": "SoftwareApplication", "@id": SITE + "/#app", "name": "Linework",
        "alternateName": "DATUM",
        "applicationCategory": "BusinessApplication", "applicationSubCategory": "Resource planning and project scheduling",
-       "operatingSystem": "Windows, macOS, Android", "url": SITE + "/", "image": SITE + "/img/og.png",
+       "operatingSystem": "Windows, macOS", "url": SITE + "/", "image": SITE + "/img/og.png",
        "description": "Resource planning and project programme software for design studios: programme each job in half days, see every person across every job, and track fee burn. One-off licence, no subscription.",
        "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-GB"}
 
@@ -114,11 +114,13 @@ def cta(heading='Get the launch email'):
     return f'''<section class="alt contact" id="contact"><div class="wrap">
  <h2>{heading}</h2>
  <p class="intro">Leave your email and we’ll let you know when pricing and the free 30-day trial are available.</p>
- <form class="launch-form" method="post" action="/launch-signup">
+ <form class="launch-form" name="launch" method="POST" action="/launch-thanks/" data-netlify="true" netlify-honeypot="website">
+  <input type="hidden" name="form-name" value="launch">
   <label for="launch-email">Email address</label>
   <div class="signup-row"><input id="launch-email" type="email" name="email" autocomplete="email" maxlength="254" required><button class="btn primary">Notify me at launch</button></div>
   <input type="hidden" name="page" value="@@PAGE@@">
   <label hidden>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
+  <p class="consent">We’ll only use your email to tell you about Linework’s launch, and you can ask us to remove it at any time. <a href="/privacy/">Privacy notice</a>.</p>
   <p class="signup-status" role="status"></p>
  </form>
  <p class="note">Questions about your studio? <a href="mailto:{EMAIL}">{EMAIL}</a></p>
@@ -791,6 +793,31 @@ PAGES.append(('/about/', page('/about/', 'About Linework · Planning software bo
 </div></section>
 {cta()}''', [{"@type": "AboutPage", "@id": SITE + "/about/#about", "url": SITE + "/about/", "name": "About Linework", "about": {"@id": SITE + "/#org"}}],
     crumbs=[('Home', '/'), ('About', '/about/')])))
+
+# ---------------------------------------------------------------- Privacy
+PAGES.append(('/privacy/', page('/privacy/', 'Privacy notice · Linework',
+    'How Ruby Software Systems uses the personal information it collects through the Linework website.',
+    hero('Privacy', 'Privacy notice', 'What we collect through this website, why, and what you can ask us to do with it.', False) + f'''
+<section><div class="wrap prose">
+<h2>Who we are</h2>
+<p>This website is run by Ruby Software Systems, the maker of Linework. For anything about your information, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<h2>The launch list</h2>
+<p>If you join the launch list, we keep your email address, the page you signed up on and the date. We use it only to email you about Linework’s launch: when pricing and the free trial are available. We don’t sell it or share it for anyone else’s marketing.</p>
+<p>We rely on your consent. You can withdraw it at any time by replying to any email from us or by emailing {EMAIL}, and we’ll remove your details. Otherwise, we delete the launch list within 12 months of launch.</p>
+<h2>When you email us</h2>
+<p>If you email us, we keep the conversation so we can reply and deal with your enquiry, and for as long as we need it for that.</p>
+<h2>Who handles it for us</h2>
+<ul>
+<li><strong>Netlify</strong> hosts this website and stores launch list sign-ups. It may process information outside the UK, under the safeguards UK data protection law requires.</li>
+<li><strong>Microsoft</strong> provides our email.</li>
+<li><strong>Google Fonts</strong> supplies the typeface, so your browser contacts Google when a page loads.</li>
+</ul>
+<h2>Cookies and tracking</h2>
+<p>This website doesn’t use cookies, analytics or advertising trackers. When someone downloads the free template, we count the download, without recording who it was.</p>
+<h2>Your rights</h2>
+<p>You can ask to see the information we hold about you, have it corrected or deleted, or object to how we use it. Email {EMAIL}. If you’re unhappy with how we’ve handled your information, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
+<p class="small-print">Last updated 3 December 2026.</p>
+</div></section>''', crumbs=[('Home', '/'), ('Privacy', '/privacy/')])))
 
 
 def main():
