@@ -7,11 +7,12 @@ Edit `build.py` (page text, titles, FAQ) or `src/home.html` (the home page body)
 ## Pages (3 Dec 2026)
 
 - Audience pages: `/architects/`, `/interior-designers/`, `/landscape-architects/`, `/graphic-design-studios/`, `/no-subscription/`.
-- Guides: `/guides/` (hub), `/resource-planning/`, `/guides/architecture-project-programme/`, `/guides/staff-capacity-planning/`, `/guides/fee-burn/`, `/guides/half-day-planning/`.
+- Guides: `/guides/` (hub), `/guides/pricing-a-design-job/`, `/resource-planning/`, `/guides/architecture-project-programme/`, `/guides/staff-capacity-planning/`, `/guides/fee-burn/`, `/guides/half-day-planning/`.
 - Free template: `/free-programme-template/`, file `downloads/Linework-Programme-Template.xlsx` (built by `tools/make_template.py`, then recalculated in LibreOffice so its values show before Excel opens it; preview picture `img/programme-template.webp`).
 - Comparisons: `/compare/` (hub), `/compare/spreadsheets/`, `/compare/resource-guru/`, `/compare/float/`, `/compare/monday/`, `/compare/monograph/`. Competitor facts come from each company's own website, checked December 2026 (`CHECKED` in `build.py`); recheck prices and plans every few months, and keep each page fair, including when the other tool is the better choice.
 - `/about/` (no personal names).
 - `/privacy/`: privacy notice for the launch list and enquiries. Update it if the site starts using cookies, analytics or a new service that handles visitors' details.
+- Quoting is a headline feature (Sam, 3 Dec): home hero, two Quote blocks (`#quoting`, pictures `img/quote.webp` and `img/include-quotes.webp`, taken from the demo studio), an FAQ, and the "Quotes and fees" row in comparisons.
 
 ## Launch registrations and template downloads
 

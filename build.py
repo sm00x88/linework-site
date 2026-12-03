@@ -29,7 +29,7 @@ HEADER = f'''<header class="top"><div class="wrap">
 FOOTER = f'''<footer><div class="wrap">
  <div class="foot-cols">
   <div><h4>Who it’s for</h4><a href="/architects/">Architects</a><a href="/interior-designers/">Interior designers</a><a href="/landscape-architects/">Landscape architects</a><a href="/graphic-design-studios/">Graphic and brand studios</a></div>
-  <div><h4>Guides</h4><a href="/free-programme-template/">Free programme template</a><a href="/resource-planning/">Resource planning</a><a href="/guides/architecture-project-programme/">Architecture programmes</a><a href="/guides/staff-capacity-planning/">Staff capacity</a><a href="/guides/fee-burn/">Fee burn</a><a href="/guides/half-day-planning/">Planning in half days</a></div>
+  <div><h4>Guides</h4><a href="/free-programme-template/">Free programme template</a><a href="/resource-planning/">Resource planning</a><a href="/guides/pricing-a-design-job/">Pricing a job</a><a href="/guides/architecture-project-programme/">Architecture programmes</a><a href="/guides/staff-capacity-planning/">Staff capacity</a><a href="/guides/fee-burn/">Fee burn</a><a href="/guides/half-day-planning/">Planning in half days</a></div>
   <div><h4>Compare</h4><a href="/compare/spreadsheets/">vs a spreadsheet</a><a href="/compare/resource-guru/">vs Resource Guru</a><a href="/compare/float/">vs Float</a><a href="/compare/monday/">vs monday.com</a><a href="/compare/monograph/">vs Monograph</a></div>
   <div><h4>Linework</h4><a href="/about/">About</a><a href="/no-subscription/">No subscription</a><a href="{GUIDE}">User guide (PDF)</a><a href="mailto:{EMAIL}">Get in touch</a><a href="/privacy/">Privacy</a></div>
  </div>
@@ -151,6 +151,8 @@ def landing(kicker, h1, lead, image, alt, sections, related):
 FAQ = [
     ("Is Linework a subscription?",
      "No. Linework is a one-off licence. It includes a year of updates; after that it keeps working, and you renew only if you want the newer versions."),
+    ("Can I use Linework to quote for new work?",
+     "Yes: it was designed for it. Plan the job as a quote, with its stages, the people who’d do it and the deadline. Linework works out the staff cost from each person’s rate, adds your margin and suggests a fee. Tick Include quotes in Studio to see whether the team could take it on. When you win the job, switch it to Live."),
     ("Who is Linework for?",
      "Design studios of every kind: architects, interior designers, landscape architects, graphic and brand studios, product designers, planning consultants and visualisation studios. It suits small and medium teams that plan creative work around people and deadlines."),
     ("Does it work on Mac as well as Windows?",
@@ -201,7 +203,7 @@ VIDEO_LD = {"@type": "VideoObject", "name": "From a slipped survey to a revised 
             "thumbnailUrl": SITE + "/img/survey-demo.webp", "uploadDate": "2026-12-03", "duration": "PT23S",
             "contentUrl": SITE + "/img/survey-demo.mp4", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-GB"}
 PAGES.append(('/', page('/', 'Linework · Resource planning software for design studios',
-                        'Resource planning and project programme software for design studios. Plan jobs in half days, see who’s free and track fee burn. Windows and Mac, no subscription.',
+                        'Quoting, resource planning and programme software for design studios. Price jobs from the plan, see who’s free and track fee burn. Windows and Mac, no subscription.',
                         home, [FAQ_LD, VIDEO_LD])))
 
 # ---------------------------------------------------------------- Architects
@@ -368,6 +370,7 @@ COMPARE = [  # (slug, short name, page link text)
 ]
 GUIDES = [  # (path, title, one-line description)
     ('/free-programme-template/', 'Free project programme template (Excel)', 'A ready-made programme for an architecture job (RIBA stages) or a general design job. Dates work themselves out.'),
+    ('/guides/pricing-a-design-job/', 'How to price a design job from a programme', 'Build the fee from the work: tasks, people, cost rates, contingency and margin, with a worked example.'),
     ('/resource-planning/', 'Resource planning for small design studios', 'Six habits that keep a studio’s work, people and fees in step.'),
     ('/guides/architecture-project-programme/', 'How to write a programme for an architecture project', 'Fixed dates, RIBA stages, planning periods, links and slack.'),
     ('/guides/staff-capacity-planning/', 'How to plan staff capacity in a small design studio', 'Work out real capacity, compare it with booked work and fix busy weeks early.'),
@@ -384,13 +387,13 @@ LW = {
     'runs': 'On your own Windows or Mac computers (and Android). One computer can share the studio across the office network. No cloud account.',
     'programme': 'A programme for every job: half-day tasks, milestones, linked tasks, fixed dates, and a PDF for the client with your logo.',
     'team': 'Every person across every job for the weeks ahead, with over-booked weeks in red. Move work to someone with time, with a preview first.',
-    'fees': 'Fee used against progress for every live job, with a plain verdict. Fees split by stage. Quotes and a pipeline of secured and potential work.',
+    'fees': 'Quote from the programme: staff cost, your margin and a suggested fee. Then fee used against progress for every live job, with a plain verdict, and fees split by stage.',
     'time': 'No timesheets. Where the plan turned out different, you can confirm the half days actually worked.',
     'for': 'Design studios: architects, interior designers, landscape architects, graphic and brand studios.',
     'trial': '30 days.',
 }
 ROWS = [('pay', 'How you pay'), ('runs', 'Where it runs'), ('programme', 'Job programmes'), ('team', 'The whole team'),
-        ('fees', 'Fees and budgets'), ('time', 'Time tracking'), ('for', 'Made for'), ('trial', 'Free trial')]
+        ('fees', 'Quotes and fees'), ('time', 'Time tracking'), ('for', 'Made for'), ('trial', 'Free trial')]
 
 
 def table(other_name, other):
@@ -576,7 +579,7 @@ _hub = hero('Compare', 'How Linework compares',
 </div></section>
 <section class="alt"><div class="wrap prose">
 <h2>What Linework does</h2>
-<ul class="ticks"><li>A programme for every job, in half days, with milestones, linked tasks, fixed dates and a PDF for the client.</li><li>Every person across every job for the weeks ahead, with over-booked weeks in red, and work moved to someone with time in a few clicks.</li><li>Every live job’s fee compared with its progress, with a plain verdict.</li><li>UK bank holidays, each person’s working days, leave and office closures, in one place.</li><li>A one-off licence, on your own computers.</li></ul>
+<ul class="ticks"><li>Quote from the plan: the staff cost from each person’s rate, your margin and a suggested fee, and a view of the studio as if you’d won the job.</li><li>A programme for every job, in half days, with milestones, linked tasks, fixed dates and a PDF for the client.</li><li>Every person across every job for the weeks ahead, with over-booked weeks in red, and work moved to someone with time in a few clicks.</li><li>Every live job’s fee compared with its progress, with a plain verdict.</li><li>UK bank holidays, each person’s working days, leave and office closures, in one place.</li><li>A one-off licence, on your own computers.</li></ul>
 <h2>What Linework doesn’t do</h2>
 <p>Better you hear it from us:</p>
 <ul class="ticks"><li>No timesheets, invoicing or accounts. It plans the work and stops there.</li><li>No web version to log in to from anywhere. A shared studio works across your office network.</li><li>No iPhone or iPad app. It runs on Windows, Mac and Android.</li><li>No links to calendars or accounts software.</li></ul>
@@ -643,6 +646,42 @@ def guide(path, h1, title, desc, lead, body):
     PAGES.append((path, page(path, title, desc, main, [article_ld(path, h1, desc)],
                              crumbs=[('Home', '/'), ('Guides', '/guides/'), (h1, path)])))
 
+
+guide('/guides/pricing-a-design-job/', 'How to price a design job from a programme',
+      'How to price a design job: work out a fee from the programme · Linework',
+      'How architects and design studios can price a job from its programme: tasks, people, cost rates, contingency and margin, with a worked example and the margin-versus-mark-up trap.',
+      'Percentage fees and gut feel are quick, but they don’t tell you whether the job pays. Pricing from a programme does: the fee comes from the work itself.',
+      '''<h2>Why price from the programme?</h2>
+<p>A fee worked out from the work answers the questions that matter before you commit: how long will it take, who will do it, what will it cost us, and can we fit it in? It also gives you something to point to when the client asks why the fee is what it is, and a plan to check progress against once the job is live.</p>
+<h2>1. List the work, stage by stage</h2>
+<p>Break the job into stages and tasks at the level you’d hand to one person. For an architecture job that usually means the RIBA stages; for a brand job, brief, concept, development and delivery. Don’t forget meetings, client reviews, revisions and coordination: they’re often where fees leak.</p>
+<h2>2. Put a person and a time against each task</h2>
+<p>Estimate the time for each task, in days or half days, and who is likely to do it. A director’s day and a junior designer’s day cost very different amounts, so “who” matters as much as “how long”.</p>
+<h2>3. Use proper cost rates</h2>
+<p>A cost rate is what an hour of that person really costs the studio: salary plus employer costs (National Insurance, pension) and a share of the overheads, divided by the hours they actually spend on project work, not the hours they’re at their desk. If you price with charge-out rates instead, that’s fine, but use the same kind of rate every time.</p>
+<h2>4. Add contingency for the unknowns</h2>
+<p>Every job has some: an awkward site, a client who changes their mind, a consultant who’s late. Add a visible contingency, often 5–15% depending on how well you know the client and the job type, rather than padding every task.</p>
+<h2>5. Add your margin, and know which sum you’re doing</h2>
+<p>There are two ways to add profit, and they give different answers:</p>
+<ul class="ticks"><li><strong>Margin</strong> is profit as a share of the fee. For a 20% margin, divide the cost by 0.8.</li><li><strong>Mark-up</strong> is profit as a share of the cost. A 20% mark-up multiplies the cost by 1.2, which is only a 16.7% margin.</li></ul>
+<h2>A worked example</h2>
+<p>A small residential job, priced with cost rates of £55 an hour for the lead designer, £35 for a designer and £30 for a technician, on a 7.5-hour day:</p>
+<ul class="ticks">
+<li>Lead designer: 6 days, 45 hours × £55 = <strong>£2,475</strong></li>
+<li>Designer: 18 days, 135 hours × £35 = <strong>£4,725</strong></li>
+<li>Technician: 8 days, 60 hours × £30 = <strong>£1,800</strong></li>
+</ul>
+<p>Staff cost: <strong>£9,000</strong>. With 10% contingency: <strong>£9,900</strong>. For a 20% margin: £9,900 ÷ 0.8 = <strong>£12,375</strong>, leaving £2,475 profit, which is 20% of the fee. Adding 20% on top instead would give £11,880, a margin of about 16.7%.</p>
+<h2>6. Sense-check it</h2>
+<p>Compare the figure with what similar past jobs actually cost, with what the market will bear, and, for architecture, with the percentage-of-construction figure clients often have in mind. If they’re far apart, find out why before you send it: a missing stage, an optimistic estimate, or a job you don’t want at that price.</p>
+<h2>7. Check you can do it, and when</h2>
+<p>A good price is no use if the team can’t start for three months. Look at who’s free in the weeks the job would need them, and give a start date you can keep.</p>
+<h2>8. Write the proposal with its assumptions</h2>
+<p>Split the fee by stage, list what’s included and what isn’t, and write down the assumptions the price depends on: the number of design options, meetings, planning outcomes. When something outside them comes up, the conversation about an additional fee is much easier.</p>
+<h2>After you win it</h2>
+<p>Keep the programme you priced from as the plan, and compare the fee used with the work done as the job goes on. <a href="/guides/fee-burn/">Here’s how to tell when a fee is burning too fast</a>.</p>
+<h2>How Linework does it</h2>
+<p>In Linework you plan the job as a quote, in half days, with the people who’d do it. It works out the planned staff cost from each person’s rate, and adds the percentage you choose on top of that cost to suggest a fee. Start from a template or a copy of a similar past job, tick <strong>Include quotes</strong> in Studio to see whether the team could take it on, and switch the job to Live when you win it. <a href="/#quoting">See quoting in Linework</a>.</p>''')
 
 guide('/guides/architecture-project-programme/', 'How to write a programme for an architecture project',
       'Architecture project programme: RIBA stages & planning periods · Linework',
@@ -761,7 +800,7 @@ guide('/guides/half-day-planning/', 'Planning in half days',
 # Guides hub
 _gcards = ''.join(f'<a class="card link-card" href="{p}"><h3>{t}</h3><p>{d}</p></a>' for p, t, d in GUIDES)
 PAGES.append(('/guides/', page('/guides/', 'Guides for planning a design studio · Linework',
-    'Free guides and an Excel programme template for architects and design studios: project programmes, staff capacity, fee burn and half-day planning.',
+    'Free guides and an Excel programme template for architects and design studios: pricing jobs, project programmes, staff capacity, fee burn and half-day planning.',
     hero('Guides', 'Guides for planning a design studio',
          'Practical, tool-free guides to programming jobs, planning your team’s time and keeping fees in check, plus a free programme template.', False) + f'''
 <section><div class="wrap"><div class="grid3">{_gcards}</div></div></section>
