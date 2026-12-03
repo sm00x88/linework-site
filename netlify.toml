@@ -1,0 +1,9 @@
+# Netlify settings: the site is plain HTML, already built by build.py, so there is nothing to build.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
