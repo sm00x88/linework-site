@@ -16,14 +16,16 @@ if (form) {
     button.disabled = true;
     status.textContent = 'Saving your email…';
     try {
-      const response = await fetch(form.action, {
+      // Netlify Forms: post the form to the site root, as Netlify's docs describe for JavaScript submissions.
+      const response = await fetch('/', {
         method: 'POST',
         body: new URLSearchParams(new FormData(form)),
-        headers: {Accept: 'application/json'}
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'}
       });
-      if (!response.ok || !(await response.json()).saved) throw new Error('Signup failed');
+      if (!response.ok) throw new Error('Signup failed');
       form.querySelector('.signup-row').hidden = true;
       form.querySelector('label[for]').hidden = true;
+      form.querySelector('.consent').hidden = true;
       form.reset();
       status.textContent = 'You’re on the launch list. We’ll email you when the trial opens.';
     } catch {

@@ -45,7 +45,7 @@
    "alternateName": "DATUM",
    "applicationCategory": "BusinessApplication",
    "applicationSubCategory": "Resource planning and project scheduling",
-   "operatingSystem": "Windows, macOS, Android",
+   "operatingSystem": "Windows, macOS",
    "url": "https://lineworkstudio.co.uk/",
    "image": "https://lineworkstudio.co.uk/img/og.png",
    "description": "Resource planning and project programme software for design studios: programme each job in half days, see every person across every job, and track fee burn. One-off licence, no subscription.",
@@ -111,7 +111,7 @@
  <a class="brand" href="/" aria-label="Linework home"><svg viewBox="18 7 115 90" aria-hidden="true"><path d="M28 12V91" fill="none" stroke="currentColor" stroke-width="5"/><rect x="28" y="26" width="48" height="10" rx="1" fill="currentColor"/><rect x="43" y="42" width="45" height="10" rx="1" fill="#263944"/><rect x="58" y="58" width="47" height="10" rx="1" fill="#667d90"/><path d="M28 80H118" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="121" cy="80" r="7" fill="currentColor"/></svg><span>LINEWORK</span></a>
  <nav class="links" aria-label="Main">
   <a href="/#how">How it works</a><a href="/#studios">Who it’s for</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/#faq">FAQ</a>
-  <a class="btn primary" href="/#contact">Get in touch</a>
+  <a class="btn primary" href="/#contact">Join the launch list</a>
  </nav>
 </div></header>
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="/">Home</a> › <span>About</span></nav>
@@ -144,11 +144,13 @@
 <section class="alt contact" id="contact"><div class="wrap">
  <h2>Get the launch email</h2>
  <p class="intro">Leave your email and we’ll let you know when pricing and the free 30-day trial are available.</p>
- <form class="launch-form" method="post" action="/launch-signup">
+ <form class="launch-form" name="launch" method="POST" action="/launch-thanks/" data-netlify="true" netlify-honeypot="website">
+  <input type="hidden" name="form-name" value="launch">
   <label for="launch-email">Email address</label>
   <div class="signup-row"><input id="launch-email" type="email" name="email" autocomplete="email" maxlength="254" required><button class="btn primary">Notify me at launch</button></div>
   <input type="hidden" name="page" value="/about/">
   <label hidden>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
+  <p class="consent">We’ll only use your email to tell you about Linework’s launch, and you can ask us to remove it at any time. <a href="/privacy/">Privacy notice</a>.</p>
   <p class="signup-status" role="status"></p>
  </form>
  <p class="note">Questions about your studio? <a href="mailto:hello@lineworkstudio.co.uk">hello@lineworkstudio.co.uk</a></p>
@@ -160,7 +162,7 @@
   <div><h4>Who it’s for</h4><a href="/architects/">Architects</a><a href="/interior-designers/">Interior designers</a><a href="/landscape-architects/">Landscape architects</a><a href="/graphic-design-studios/">Graphic and brand studios</a></div>
   <div><h4>Guides</h4><a href="/free-programme-template/">Free programme template</a><a href="/resource-planning/">Resource planning</a><a href="/guides/architecture-project-programme/">Architecture programmes</a><a href="/guides/staff-capacity-planning/">Staff capacity</a><a href="/guides/fee-burn/">Fee burn</a><a href="/guides/half-day-planning/">Planning in half days</a></div>
   <div><h4>Compare</h4><a href="/compare/spreadsheets/">vs a spreadsheet</a><a href="/compare/resource-guru/">vs Resource Guru</a><a href="/compare/float/">vs Float</a><a href="/compare/monday/">vs monday.com</a><a href="/compare/monograph/">vs Monograph</a></div>
-  <div><h4>Linework</h4><a href="/about/">About</a><a href="/no-subscription/">No subscription</a><a href="https://github.com/sm00x88/Datum-updates/raw/main/downloads/Linework-User-Guide.pdf">User guide (PDF)</a><a href="mailto:hello@lineworkstudio.co.uk">Get in touch</a></div>
+  <div><h4>Linework</h4><a href="/about/">About</a><a href="/no-subscription/">No subscription</a><a href="https://github.com/sm00x88/Datum-updates/raw/main/downloads/Linework-User-Guide.pdf">User guide (PDF)</a><a href="mailto:hello@lineworkstudio.co.uk">Get in touch</a><a href="/privacy/">Privacy</a></div>
  </div>
  <div class="foot-legal"><span>© 2026 Ruby Software Systems. All rights reserved.</span><span>Linework was called DATUM until version 1.5.</span></div>
 </div></footer>
