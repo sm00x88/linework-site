@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script defer src="/site.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -110,14 +111,19 @@
  <div class="kicker">For architects</div>
  <h1>Resource planning and programme software for architects</h1>
  <p class="lead">Linework was born in an architectural studio. Programme each job from appointment to planning submission and tender, see your whole team across every job, and know whether each fee is holding up.</p>
- <div class="cta"><a class="btn primary" href="#contact">Register your interest</a><a class="btn ghost" href="/#how">See how it works</a></div>
+ <div class="cta"><a class="btn primary" href="#contact">Notify me at launch</a><a class="btn ghost" href="/#how">See how it works</a></div>
  <p class="note">Windows and Mac. Runs on your own computers. One-off licence, no subscription.</p>
  <div class="shot"><img src="/img/programme-chart.webp" alt="A Linework programme for an architectural project, with tasks, milestones and who is doing what"></div>
 </div></section>
 <section><div class="wrap prose">
 <h2>Programmes that follow the way architects work</h2>
-<p>Start from a template for a <strong>planning application</strong> or <strong>RIBA Stages 0–4</strong>, or copy a past job and move it to a new start date. Plan tasks to the half day (AM / PM), set milestones such as the pre-app meeting, planning submission and tender issue, and link tasks so a slipped survey moves everything after it.</p>
+<p>Start with a <a href="/guides/architecture-project-programme/">planning application programme</a> or a template for <strong>RIBA Stages 0–4</strong>, or copy a past job and move it to a new start date. Plan tasks to the half day (AM / PM), set milestones such as the pre-app meeting, planning submission and tender issue, and link tasks so a slipped survey moves everything after it.</p>
 <p>Linework knows UK bank holidays, your office closures and everyone’s leave, so the dates it gives you are dates your team can actually hit. When it’s time to show the client, export a clean PDF programme with your practice logo at the top.</p>
+<h2>When the survey slips</h2>
+<p>Suppose the measured survey arrives two days late. Move the survey in Project and choose to move its linked tasks. You can see where concept design now falls before agreeing a revised issue date.</p>
+<figure class="worked-example"><img src="/img/survey-programme.webp" width="1200" height="394" loading="lazy" alt="Site survey and concept design linked on the Linework programme"><figcaption>The survey and concept design are linked. A change to one can carry through to the next.</figcaption></figure>
+<p>Then check the revised week in Studio. In this example Alex has 5½ days booked into a five-day week. Mia has three days free. Moving the half-day handover to Mia would bring Alex back to five days.</p>
+<figure class="worked-example capacity"><img src="/img/capacity-detail.webp" width="542" height="633" loading="lazy" alt="Alex is half a day over capacity. Mia has three days free in the same week."><figcaption>The workload breakdown shows where the extra half day comes from and who can take it.</figcaption></figure>
 <h2>Who’s free for the next job?</h2>
 <p>Linework Studio shows your whole team across the coming weeks: who’s fully booked, who has two days free, and when each person is next free. A red box means someone has more work than time. Click it to see what that week is made of and hand tasks to whoever has room.</p>
 <p>Departments let your planning, technical and visualisation teams each see their own people, or the whole practice at once.</p>
@@ -131,10 +137,16 @@
 <h2>Also on this site</h2><ul class="related"><li><a href="/interior-designers/">Linework for interior designers</a></li><li><a href="/landscape-architects/">Linework for landscape architects</a></li><li><a href="/graphic-design-studios/">Linework for graphic and brand studios</a></li><li><a href="/resource-planning/">Resource planning for small design studios: a guide</a></li><li><a href="/no-subscription/">Project planning software with no subscription</a></li><li><a href="/free-programme-template/">Free project programme template (Excel)</a></li><li><a href="/compare/">How Linework compares</a></li></ul>
 </div></section>
 <section class="alt contact" id="contact"><div class="wrap">
- <div class="kicker">Get in touch</div>
- <h2>See if Linework suits your studio.</h2>
- <p class="intro">Tell us a little about your studio and we’ll be in touch.</p>
- <a class="btn primary" href="mailto:hello@lineworkstudio.co.uk?subject=Linework">hello@lineworkstudio.co.uk</a>
+ <h2>Get the launch email</h2>
+ <p class="intro">Leave your email and we’ll let you know when pricing and the free 30-day trial are available.</p>
+ <form class="launch-form" method="post" action="/launch-signup">
+  <label for="launch-email">Email address</label>
+  <div class="signup-row"><input id="launch-email" type="email" name="email" autocomplete="email" maxlength="254" required><button class="btn primary">Notify me at launch</button></div>
+  <input type="hidden" name="page" value="/architects/">
+  <label hidden>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
+  <p class="signup-status" role="status"></p>
+ </form>
+ <p class="note">Questions about your studio? <a href="mailto:hello@lineworkstudio.co.uk">hello@lineworkstudio.co.uk</a></p>
 </div></section>
 </main>
 

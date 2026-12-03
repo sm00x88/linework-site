@@ -11,3 +11,7 @@ Edit `build.py` (page text, titles, FAQ) or `src/home.html` (the home page body)
 - Free template: `/free-programme-template/`, file `downloads/Linework-Programme-Template.xlsx` (built by `tools/make_template.py`, then recalculated in LibreOffice so its values show before Excel opens it; preview picture `img/programme-template.webp`).
 - Comparisons: `/compare/` (hub), `/compare/spreadsheets/`, `/compare/resource-guru/`, `/compare/float/`, `/compare/monday/`, `/compare/monograph/`. Competitor facts come from each company's own website, checked December 2026 (`CHECKED` in `build.py`); recheck prices and plans every few months, and keep each page fair, including when the other tool is the better choice.
 - `/about/` (no personal names).
+
+## Launch registrations and template downloads
+
+Netlify builds a public-only directory and deploys the functions in `netlify/functions`. Launch registrations are saved once per email in the site's private Netlify Blobs store `launch-list`, with the signup page and date. The template button records anonymous download requests in `template-downloads`, grouped by UTC date. The direct workbook URL remains available. The site collects the launch list; launch emails are sent separately.

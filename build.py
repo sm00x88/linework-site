@@ -91,6 +91,7 @@ def page(path, title, description, main, schema_extra=None, crumbs=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script defer src="/site.js"></script>
 <script type="application/ld+json">
 {ld}
 </script>
@@ -100,7 +101,7 @@ def page(path, title, description, main, schema_extra=None, crumbs=None):
 {HEADER}
 {crumb_html}
 <main>
-{main}
+{main.replace('@@PAGE@@', html.escape(path, quote=True))}
 </main>
 
 {FOOTER}
@@ -109,12 +110,18 @@ def page(path, title, description, main, schema_extra=None, crumbs=None):
 '''
 
 
-def cta(heading='See if Linework suits your studio.', text='Tell us a little about your studio and we’ll be in touch.'):
+def cta(heading='Get the launch email'):
     return f'''<section class="alt contact" id="contact"><div class="wrap">
- <div class="kicker">Get in touch</div>
  <h2>{heading}</h2>
- <p class="intro">{text}</p>
- <a class="btn primary" href="mailto:{EMAIL}?subject=Linework">{EMAIL}</a>
+ <p class="intro">Leave your email and we’ll let you know when pricing and the free 30-day trial are available.</p>
+ <form class="launch-form" method="post" action="/launch-signup">
+  <label for="launch-email">Email address</label>
+  <div class="signup-row"><input id="launch-email" type="email" name="email" autocomplete="email" maxlength="254" required><button class="btn primary">Notify me at launch</button></div>
+  <input type="hidden" name="page" value="@@PAGE@@">
+  <label hidden>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
+  <p class="signup-status" role="status"></p>
+ </form>
+ <p class="note">Questions about your studio? <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </div></section>'''
 
 
@@ -123,7 +130,7 @@ def landing(kicker, h1, lead, image, alt, sections, related):
  <div class="kicker">{kicker}</div>
  <h1>{h1}</h1>
  <p class="lead">{lead}</p>
- <div class="cta"><a class="btn primary" href="#contact">Register your interest</a><a class="btn ghost" href="/#how">See how it works</a></div>
+ <div class="cta"><a class="btn primary" href="#contact">Notify me at launch</a><a class="btn ghost" href="/#how">See how it works</a></div>
  <p class="note">Windows and Mac. Runs on your own computers. One-off licence, no subscription.</p>
  <div class="shot"><img src="/img/{image}" alt="{html.escape(alt)}"></div>
 </div></section>
@@ -157,7 +164,7 @@ FAQ = [
     ("Who is licensed?",
      "A licence covers the people who sign in to Linework. You can plan work for people who never open it at no extra cost."),
     ("Can we try it first?",
-     "Yes. A new studio gets a 30-day free trial. Get in touch and we’ll set you up."),
+     "A free 30-day trial will be available at launch. Join the launch list and we’ll email you when it opens."),
 ]
 
 
@@ -186,11 +193,11 @@ def related(skip):
 PAGES = []
 
 # ---------------------------------------------------------------- Home
-home = open('src/home.html').read().replace('@@FAQ@@', faq_section())
-VIDEO_LD = {"@type": "VideoObject", "name": "A quick look at Linework",
-            "description": "One minute with Linework: start a plan from a template, move and stretch tasks, see every project and person, spot a busy week, move work to someone with room, track fees and print the weekly resource sheet.",
-            "thumbnailUrl": SITE + "/img/linework-demo-poster.webp", "uploadDate": "2026-12-03", "duration": "PT1M6S",
-            "contentUrl": SITE + "/img/linework-demo.mp4", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-GB"}
+home = open('src/home.html').read().replace('@@FAQ@@', faq_section()).replace('@@CONTACT@@', cta())
+VIDEO_LD = {"@type": "VideoObject", "name": "From a slipped survey to a revised studio workload",
+            "description": "Move a survey, see linked work shift and hand work to someone with capacity.",
+            "thumbnailUrl": SITE + "/img/survey-demo.webp", "uploadDate": "2026-12-03", "duration": "PT23S",
+            "contentUrl": SITE + "/img/survey-demo.mp4", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-GB"}
 PAGES.append(('/', page('/', 'Linework · Resource planning software for design studios',
                         'Resource planning and project programme software for design studios. Plan jobs in half days, see who’s free and track fee burn. Windows and Mac, no subscription.',
                         home, [FAQ_LD, VIDEO_LD])))
@@ -202,8 +209,13 @@ PAGES.append(('/architects/', page('/architects/', 'Resource planning & programm
             'Linework was born in an architectural studio. Programme each job from appointment to planning submission and tender, see your whole team across every job, and know whether each fee is holding up.',
             'programme-chart.webp', 'A Linework programme for an architectural project, with tasks, milestones and who is doing what',
             [('Programmes that follow the way architects work', [
-                'Start from a template for a <strong>planning application</strong> or <strong>RIBA Stages 0–4</strong>, or copy a past job and move it to a new start date. Plan tasks to the half day (AM / PM), set milestones such as the pre-app meeting, planning submission and tender issue, and link tasks so a slipped survey moves everything after it.',
+                'Start with a <a href="/guides/architecture-project-programme/">planning application programme</a> or a template for <strong>RIBA Stages 0–4</strong>, or copy a past job and move it to a new start date. Plan tasks to the half day (AM / PM), set milestones such as the pre-app meeting, planning submission and tender issue, and link tasks so a slipped survey moves everything after it.',
                 'Linework knows UK bank holidays, your office closures and everyone’s leave, so the dates it gives you are dates your team can actually hit. When it’s time to show the client, export a clean PDF programme with your practice logo at the top.']),
+             ('When the survey slips', [
+                'Suppose the measured survey arrives two days late. Move the survey in Project and choose to move its linked tasks. You can see where concept design now falls before agreeing a revised issue date.',
+                '<figure class="worked-example"><img src="/img/survey-programme.webp" width="1200" height="394" loading="lazy" alt="Site survey and concept design linked on the Linework programme"><figcaption>The survey and concept design are linked. A change to one can carry through to the next.</figcaption></figure>',
+                'Then check the revised week in Studio. In this example Alex has 5½ days booked into a five-day week. Mia has three days free. Moving the half-day handover to Mia would bring Alex back to five days.',
+                '<figure class="worked-example capacity"><img src="/img/capacity-detail.webp" width="542" height="633" loading="lazy" alt="Alex is half a day over capacity. Mia has three days free in the same week."><figcaption>The workload breakdown shows where the extra half day comes from and who can take it.</figcaption></figure>']),
              ('Who’s free for the next job?', [
                 'Linework Studio shows your whole team across the coming weeks: who’s fully booked, who has two days free, and when each person is next free. A red box means someone has more work than time. Click it to see what that week is made of and hand tasks to whoever has room.',
                 'Departments let your planning, technical and visualisation teams each see their own people, or the whole practice at once.']),
@@ -324,7 +336,7 @@ TEMPLATE_URL = '/downloads/Linework-Programme-Template.xlsx'
 
 
 def hero(kicker, h1, lead, buttons=True):
-    b = ('<div class="cta"><a class="btn primary" href="#contact">Register your interest</a>'
+    b = ('<div class="cta"><a class="btn primary" href="#contact">Notify me at launch</a>'
          '<a class="btn ghost" href="/#how">See how Linework works</a></div>') if buttons else ''
     return f'''<section class="hero sub"><div class="wrap">
  <div class="kicker">{kicker}</div>
@@ -580,7 +592,7 @@ _tpl = hero('Free download', 'Free project programme template (Excel)',
 <section><div class="wrap">
  <div class="download">
   <div><h2>Project programme template</h2><p>Excel workbook (.xlsx, 55 KB). Works in Excel, Google Sheets, Numbers and LibreOffice. Free, no sign-up.</p></div>
-  <a class="btn primary" href="{TEMPLATE_URL}" download>Download the template</a>
+  <a class="btn primary" href="/download-programme" download="Linework-Programme-Template.xlsx">Download the template</a>
  </div>
  <div class="shot"><img src="/img/programme-template.webp" width="1921" height="580" alt="The design studio programme in the template: tasks with start and finish dates, and a week-by-week bar chart with milestones as diamonds"></div>
 </div></section>
@@ -606,7 +618,7 @@ _tpl = hero('Free download', 'Free project programme template (Excel)',
 {links_list([(t, p) for p, t, _ in GUIDES[1:]])}
 <p class="small-print">RIBA and the RIBA Plan of Work belong to the Royal Institute of British Architects. This template isn’t produced or endorsed by the RIBA.</p>
 </div></section>
-{cta('Planning more than one job?', 'Linework plans every job and every person in one place. Tell us about your studio and we’ll be in touch.')}'''
+{cta()}'''
 PAGES.append((_tpl_path, page(_tpl_path, 'Free project programme template for architects (Excel) · Linework',
     'Free Excel programme template for architects (RIBA stages) and design studios. Dates calculate themselves, skip UK bank holidays and add up each person’s days.',
     _tpl, [{"@type": "DigitalDocument", "name": "Project programme template", "url": SITE + TEMPLATE_URL,
@@ -789,6 +801,10 @@ def main():
     open('404.html', 'w').write(page('/404.html', 'Page not found · Linework', 'This page doesn’t exist.',
         '<section class="hero sub"><div class="wrap"><h1>Page not found</h1><p class="lead">That page doesn’t exist. <a href="/">Go to the Linework home page</a>.</p></div></section>')
         .replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex">'))
+    confirmation = page('/launch-thanks/', 'You’re on the launch list · Linework', 'Launch registration confirmation.',
+        '<section class="hero sub"><div class="wrap"><h1>You’re on the launch list.</h1><p class="lead">We’ll email you when the trial opens.</p><a href="/">Return to Linework</a></div></section>')
+    os.makedirs('launch-thanks', exist_ok=True)
+    open('launch-thanks/index.html', 'w').write(confirmation.replace('content="index,follow"', 'content="noindex"'))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, _ in PAGES:
         sm.append(f' <url><loc>{SITE}{path}</loc><lastmod>{TODAY}</lastmod><priority>{"1.0" if path == "/" else "0.8"}</priority></url>')

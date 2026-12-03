@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script defer src="/site.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -146,19 +147,19 @@
      "name": "Can we try it first?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. A new studio gets a 30-day free trial. Get in touch and we’ll set you up."
+      "text": "A free 30-day trial will be available at launch. Join the launch list and we’ll email you when it opens."
      }
     }
    ]
   },
   {
    "@type": "VideoObject",
-   "name": "A quick look at Linework",
-   "description": "One minute with Linework: start a plan from a template, move and stretch tasks, see every project and person, spot a busy week, move work to someone with room, track fees and print the weekly resource sheet.",
-   "thumbnailUrl": "https://lineworkstudio.co.uk/img/linework-demo-poster.webp",
+   "name": "From a slipped survey to a revised studio workload",
+   "description": "Move a survey, see linked work shift and hand work to someone with capacity.",
+   "thumbnailUrl": "https://lineworkstudio.co.uk/img/survey-demo.webp",
    "uploadDate": "2026-12-03",
-   "duration": "PT1M6S",
-   "contentUrl": "https://lineworkstudio.co.uk/img/linework-demo.mp4",
+   "duration": "PT23S",
+   "contentUrl": "https://lineworkstudio.co.uk/img/survey-demo.mp4",
    "publisher": {
     "@id": "https://lineworkstudio.co.uk/#org"
    },
@@ -179,18 +180,22 @@
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap">
- <div class="kicker">Resource planning and project programmes for design studios</div>
- <h1>Programme the project. Manage the studio.</h1>
- <p class="lead">Linework is planning software for design studios. Programme every job in half days, see every person across every job, and know which fees are burning too fast. Simple enough to use without a manual.</p>
- <div class="cta">
-  <a class="btn primary" href="#contact">Register your interest</a>
-  <a class="btn ghost" href="https://github.com/sm00x88/Datum-updates/raw/main/downloads/Linework-User-Guide.pdf">Read the user guide (PDF)</a>
+<section class="hero home-hero"><div class="wrap hero-layout">
+ <div class="hero-copy">
+  <div class="kicker">Resource planning for design studios</div>
+  <h1><span>Programme the project.</span> <span>Manage the studio.</span></h1>
+  <p class="lead">Plan each job in half days, see who’s free across the studio and spot a fee running ahead of the work.</p>
+  <div class="cta"><a class="btn primary" href="#contact">Notify me at launch</a><a class="btn ghost" id="watch" href="#demo">Watch the demo</a></div>
+  <p class="note">In final testing. A free 30-day trial opens at launch.</p>
+  <p class="platforms">Windows and Mac · One-off licence</p>
  </div>
- <p class="note">Windows and Mac. Runs on your own computers. One-off licence, no subscription.</p>
- <div class="shot video"><video src="/img/linework-demo.mp4" poster="/img/linework-demo-poster.webp" width="1600" height="900" autoplay muted loop playsinline controls preload="metadata" aria-label="A one-minute look at Linework: start a plan, edit the programme, see the whole team, spot a busy week, move work, track fees and print the weekly sheet"></video></div>
- <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.querySelector('.shot video');v.removeAttribute('autoplay');v.pause()}</script>
- <p class="note video-note">A one-minute look at Linework, using real screens and a made-up demo studio.</p>
+ <figure class="demo-panel" id="demo">
+  <video controls playsinline muted preload="none" width="1152" height="648" poster="/img/survey-demo.webp" aria-label="Linework demo: move a survey, see linked work shift and reassign a task">
+   <source media="(max-width: 600px)" src="/img/survey-demo-mobile.mp4" type="video/mp4">
+   <source src="/img/survey-demo.mp4" type="video/mp4">
+  </video>
+  <figcaption>A slipped survey and a revised studio workload in 23 seconds. <a href="/img/linework-demo.mp4">Watch the full one-minute tour</a>.</figcaption>
+ </figure>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -216,6 +221,7 @@
    <h3>A programme in minutes</h3>
    <p>Start from a template (planning application, RIBA stages, interiors, landscape, brand and graphics) or a copy of a past job, then drag tasks into place. Linework knows UK bank holidays, your office closures and everyone’s leave.</p>
    <p class="small">Export a tidy PDF for the client, with your practice logo at the top.</p>
+   <p><a href="/free-programme-template/">Get the free Excel programme template</a></p>
   </div>
   <div class="shot"><img src="/img/programme-chart.webp" loading="lazy" width="2160" height="1140" alt="A Linework programme: tasks, milestones and who is doing what, week by week"></div>
  </div>
@@ -278,8 +284,8 @@
   </div>
   <div class="card soon">
    <h3>Prices coming soon</h3>
-   <p>Linework is in its final round of testing. If you’d like to be one of the first studios to use it, get in touch.</p>
-   <a class="btn primary" href="#contact">Get in touch</a>
+   <p>Linework is in its final round of testing. Join the launch list to hear when pricing and the free 30-day trial are available.</p>
+   <a class="btn primary" href="#contact">Notify me at launch</a>
   </div>
  </div>
 </div></section>
@@ -298,13 +304,19 @@
 <section id="faq"><div class="wrap">
  <div class="kicker">Questions</div>
  <h2>Frequently asked questions</h2>
- <div class="faq"><details><summary>Is Linework a subscription?</summary><p>No. Linework is a one-off licence. It includes a year of updates; after that it keeps working, and you renew only if you want the newer versions.</p></details><details><summary>Who is Linework for?</summary><p>Design studios of every kind: architects, interior designers, landscape architects, graphic and brand studios, product designers, planning consultants and visualisation studios. It suits small and medium teams that plan creative work around people and deadlines.</p></details><details><summary>Does it work on Mac as well as Windows?</summary><p>Yes. Linework runs on Windows and Mac, and there is an Android version too.</p></details><details><summary>Is Linework timesheet or accounting software?</summary><p>No. Linework plans the work: who is doing what, when, and whether each job’s fee is holding up. It won’t ask your team to log every hour, and it doesn’t do invoicing or bookkeeping.</p></details><details><summary>Do we need a server or a cloud account?</summary><p>No cloud account. Linework runs on your own computers. To share one studio across the office, one computer hosts it and the others join over your office network.</p></details><details><summary>Does it handle leave, bank holidays and part-time staff?</summary><p>Yes. Linework knows UK bank holidays, and keeps each person’s working days, leave and office closures in one place, so programmes and capacity take them into account.</p></details><details><summary>Can I send a programme to a client?</summary><p>Yes. Export a clean PDF programme, on the paper size you choose, with your practice logo at the top.</p></details><details><summary>Who is licensed?</summary><p>A licence covers the people who sign in to Linework. You can plan work for people who never open it at no extra cost.</p></details><details><summary>Can we try it first?</summary><p>Yes. A new studio gets a 30-day free trial. Get in touch and we’ll set you up.</p></details></div>
+ <div class="faq"><details><summary>Is Linework a subscription?</summary><p>No. Linework is a one-off licence. It includes a year of updates; after that it keeps working, and you renew only if you want the newer versions.</p></details><details><summary>Who is Linework for?</summary><p>Design studios of every kind: architects, interior designers, landscape architects, graphic and brand studios, product designers, planning consultants and visualisation studios. It suits small and medium teams that plan creative work around people and deadlines.</p></details><details><summary>Does it work on Mac as well as Windows?</summary><p>Yes. Linework runs on Windows and Mac, and there is an Android version too.</p></details><details><summary>Is Linework timesheet or accounting software?</summary><p>No. Linework plans the work: who is doing what, when, and whether each job’s fee is holding up. It won’t ask your team to log every hour, and it doesn’t do invoicing or bookkeeping.</p></details><details><summary>Do we need a server or a cloud account?</summary><p>No cloud account. Linework runs on your own computers. To share one studio across the office, one computer hosts it and the others join over your office network.</p></details><details><summary>Does it handle leave, bank holidays and part-time staff?</summary><p>Yes. Linework knows UK bank holidays, and keeps each person’s working days, leave and office closures in one place, so programmes and capacity take them into account.</p></details><details><summary>Can I send a programme to a client?</summary><p>Yes. Export a clean PDF programme, on the paper size you choose, with your practice logo at the top.</p></details><details><summary>Who is licensed?</summary><p>A licence covers the people who sign in to Linework. You can plan work for people who never open it at no extra cost.</p></details><details><summary>Can we try it first?</summary><p>A free 30-day trial will be available at launch. Join the launch list and we’ll email you when it opens.</p></details></div>
 </div></section>
 <section class="alt contact" id="contact"><div class="wrap">
- <div class="kicker">Get in touch</div>
- <h2>See if Linework suits your studio.</h2>
- <p class="intro">Tell us a little about your studio and we’ll be in touch.</p>
- <a class="btn primary" href="mailto:hello@lineworkstudio.co.uk?subject=Linework">hello@lineworkstudio.co.uk</a>
+ <h2>Get the launch email</h2>
+ <p class="intro">Leave your email and we’ll let you know when pricing and the free 30-day trial are available.</p>
+ <form class="launch-form" method="post" action="/launch-signup">
+  <label for="launch-email">Email address</label>
+  <div class="signup-row"><input id="launch-email" type="email" name="email" autocomplete="email" maxlength="254" required><button class="btn primary">Notify me at launch</button></div>
+  <input type="hidden" name="page" value="/">
+  <label hidden>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
+  <p class="signup-status" role="status"></p>
+ </form>
+ <p class="note">Questions about your studio? <a href="mailto:hello@lineworkstudio.co.uk">hello@lineworkstudio.co.uk</a></p>
 </div></section>
 
 </main>

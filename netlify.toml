@@ -1,7 +1,9 @@
-# Netlify settings: the site is plain HTML, already built by build.py, so there is nothing to build.
 [build]
-  publish = "."
-  command = ""
+  publish = "public"
+  command = "python3 tools/stage_site.py"
+
+[functions]
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/img/*"

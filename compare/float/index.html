@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script defer src="/site.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -132,7 +133,7 @@
  <div class="kicker">Compare</div>
  <h1>Linework vs Float</h1>
  <p class="lead">Two ways to see your team’s workload. Here’s how they differ, and when each suits a design studio better.</p>
- <div class="cta"><a class="btn primary" href="#contact">Register your interest</a><a class="btn ghost" href="/#how">See how Linework works</a></div>
+ <div class="cta"><a class="btn primary" href="#contact">Notify me at launch</a><a class="btn ghost" href="/#how">See how Linework works</a></div>
 </div></section>
 <section><div class="wrap prose">
 <h2>The short version</h2>
@@ -152,10 +153,16 @@
 <ul class="related"><li><a href="/free-programme-template/">Free project programme template (Excel)</a></li><li><a href="/resource-planning/">Resource planning for small design studios</a></li><li><a href="/guides/architecture-project-programme/">How to write a programme for an architecture project</a></li></ul>
 </div></section>
 <section class="alt contact" id="contact"><div class="wrap">
- <div class="kicker">Get in touch</div>
- <h2>See if Linework suits your studio.</h2>
- <p class="intro">Tell us a little about your studio and we’ll be in touch.</p>
- <a class="btn primary" href="mailto:hello@lineworkstudio.co.uk?subject=Linework">hello@lineworkstudio.co.uk</a>
+ <h2>Get the launch email</h2>
+ <p class="intro">Leave your email and we’ll let you know when pricing and the free 30-day trial are available.</p>
+ <form class="launch-form" method="post" action="/launch-signup">
+  <label for="launch-email">Email address</label>
+  <div class="signup-row"><input id="launch-email" type="email" name="email" autocomplete="email" maxlength="254" required><button class="btn primary">Notify me at launch</button></div>
+  <input type="hidden" name="page" value="/compare/float/">
+  <label hidden>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
+  <p class="signup-status" role="status"></p>
+ </form>
+ <p class="note">Questions about your studio? <a href="mailto:hello@lineworkstudio.co.uk">hello@lineworkstudio.co.uk</a></p>
 </div></section>
 </main>
 
