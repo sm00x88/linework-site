@@ -152,7 +152,7 @@ FAQ = [
     ("Is Linework a subscription?",
      "No. Linework is a one-off licence. It includes a year of updates; after that it keeps working, and you renew only if you want the newer versions."),
     ("Can I use Linework to quote for new work?",
-     "Yes: it was designed for it. Plan the job as a quote, with its stages, the people who’d do it and the deadline. Linework works out the staff cost from each person’s rate, adds your margin and suggests a fee. Tick Include quotes in Studio to see whether the team could take it on. When you win the job, switch it to Live."),
+     "Yes: it was designed for it. Plan the job as a quote, with its stages, the people who’d do it and the deadline. Linework works out the staff cost from each person’s rate and suggests a fee that gives your margin. Tick Include quotes in Studio to see whether the team could take it on. When you win the job, switch it to Live."),
     ("Who is Linework for?",
      "Design studios of every kind: architects, interior designers, landscape architects, graphic and brand studios, product designers, planning consultants and visualisation studios. It suits small and medium teams that plan creative work around people and deadlines."),
     ("Does it work on Mac as well as Windows?",
@@ -681,7 +681,7 @@ guide('/guides/pricing-a-design-job/', 'How to price a design job from a program
 <h2>After you win it</h2>
 <p>Keep the programme you priced from as the plan, and compare the fee used with the work done as the job goes on. <a href="/guides/fee-burn/">Here’s how to tell when a fee is burning too fast</a>.</p>
 <h2>How Linework does it</h2>
-<p>In Linework you plan the job as a quote, in half days, with the people who’d do it. It works out the planned staff cost from each person’s rate, and adds the percentage you choose on top of that cost to suggest a fee. Start from a template or a copy of a similar past job, tick <strong>Include quotes</strong> in Studio to see whether the team could take it on, and switch the job to Live when you win it. <a href="/#quoting">See quoting in Linework</a>.</p>''')
+<p>In Linework you plan the job as a quote, in half days, with the people who’d do it. It works out the planned staff cost from each person’s rate, and suggests a fee that gives the margin you choose, with the mark-up it works out to beside it. Work nobody is costed for yet shows as hours still to cost, and a line underneath says which fee Studio will show. Start from a template or a copy of a similar past job, tick <strong>Include quotes</strong> in Studio to see whether the team could take it on, and switch the job to Live when you win it. <a href="/#quoting">See quoting in Linework</a>.</p>''')
 
 guide('/guides/architecture-project-programme/', 'How to write a programme for an architecture project',
       'Architecture project programme: RIBA stages & planning periods · Linework',
