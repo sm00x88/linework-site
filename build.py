@@ -183,9 +183,13 @@ PAGES = []
 
 # ---------------------------------------------------------------- Home
 home = open('src/home.html').read().replace('@@FAQ@@', faq_section())
+VIDEO_LD = {"@type": "VideoObject", "name": "A quick look at Linework",
+            "description": "One minute with Linework: start a plan from a template, move and stretch tasks, see every project and person, spot a busy week, move work to someone with room, track fees and print the weekly resource sheet.",
+            "thumbnailUrl": SITE + "/img/linework-demo-poster.webp", "uploadDate": "2026-12-03", "duration": "PT1M6S",
+            "contentUrl": SITE + "/img/linework-demo.mp4", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-GB"}
 PAGES.append(('/', page('/', 'Linework · Resource planning software for design studios',
                         'Resource planning and project programme software for design studios. Plan jobs in half days, see who’s free and track fee burn. Windows and Mac, no subscription.',
-                        home, [FAQ_LD])))
+                        home, [FAQ_LD, VIDEO_LD])))
 
 # ---------------------------------------------------------------- Architects
 PAGES.append(('/architects/', page('/architects/', 'Resource planning & programme software for architects · Linework',

@@ -103,3 +103,6 @@ footer a{color:var(--muted)}
 footer .wrap{flex-direction:column;align-items:stretch}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 22px}
 .foot-legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.shot.video{background:#1f2b32}
+.shot video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.video-note{text-align:center;margin-top:12px}
