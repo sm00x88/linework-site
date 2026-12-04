@@ -153,7 +153,7 @@ FAQ = [
     ("Is Linework a subscription?",
      "No. Linework is a one-off licence. It includes a year of updates; after that it keeps working, and you renew only if you want the newer versions."),
     ("Can I use Linework to quote for new work?",
-     "Yes: it was designed for it. Plan the job as a quote, with its stages, the people who’d do it and the deadline. Linework works out the staff cost from each person’s rate and suggests a fee that gives your margin. Tick Include quotes in Studio to see whether the team could take it on. When you win the job, switch it to Live."),
+     "Yes: it was designed for it. Plan the job as a quote, with its stages, the people who’d do it and the deadline. Linework works out the fee from the time planned and each person’s charge-out rate. Tick Include quotes in Studio to see whether the team could take it on. When you win the job, switch it to Live."),
     ("Who is Linework for?",
      "Design studios of every kind: architects, interior designers, landscape architects, graphic and brand studios, product designers, planning consultants and visualisation studios. It suits small and medium teams that plan creative work around people and deadlines."),
     ("Does it work on Mac as well as Windows?",
@@ -388,7 +388,7 @@ LW = {
     'runs': 'On your own Windows or Mac computers (and Android). One computer can share the studio across the office network. No cloud account.',
     'programme': 'A programme for every job: half-day tasks, milestones, linked tasks, fixed dates, and a PDF for the client with your logo.',
     'team': 'Every person across every job for the weeks ahead, with over-booked weeks in red. Move work to someone with time, with a preview first.',
-    'fees': 'Quote from the programme: staff cost, your margin and a suggested fee. Then fee used against progress for every live job, with a plain verdict, and fees split by stage.',
+    'fees': 'Quote from the programme: a fee built from the time and each person’s rate. Then fee used against progress for every live job, with a plain verdict, and fees split by stage.',
     'time': 'No timesheets. Where the plan turned out different, you can confirm the half days actually worked.',
     'for': 'Design studios: architects, interior designers, landscape architects, graphic and brand studios.',
     'trial': '30 days.',
@@ -580,7 +580,7 @@ _hub = hero('Compare', 'How Linework compares',
 </div></section>
 <section class="alt"><div class="wrap prose">
 <h2>What Linework does</h2>
-<ul class="ticks"><li>Quote from the plan: the staff cost from each person’s rate, your margin and a suggested fee, and a view of the studio as if you’d won the job.</li><li>A programme for every job, in half days, with milestones, linked tasks, fixed dates and a PDF for the client.</li><li>Every person across every job for the weeks ahead, with over-booked weeks in red, and work moved to someone with time in a few clicks.</li><li>Every live job’s fee compared with its progress, with a plain verdict.</li><li>UK bank holidays, each person’s working days, leave and office closures, in one place.</li><li>A one-off licence, on your own computers.</li></ul>
+<ul class="ticks"><li>Quote from the plan: a fee built from the time and each person’s charge-out rate, and a view of the studio as if you’d won the job.</li><li>A programme for every job, in half days, with milestones, linked tasks, fixed dates and a PDF for the client.</li><li>Every person across every job for the weeks ahead, with over-booked weeks in red, and work moved to someone with time in a few clicks.</li><li>Every live job’s fee compared with its progress, with a plain verdict.</li><li>UK bank holidays, each person’s working days, leave and office closures, in one place.</li><li>A one-off licence, on your own computers.</li></ul>
 <h2>What Linework doesn’t do</h2>
 <p>Better you hear it from us:</p>
 <ul class="ticks"><li>No timesheets, invoicing or accounts. It plans the work and stops there.</li><li>No web version to log in to from anywhere. A shared studio works across your office network.</li><li>No iPhone or iPad app. It runs on Windows, Mac and Android.</li><li>No links to calendars or accounts software.</li></ul>
@@ -682,7 +682,7 @@ guide('/guides/pricing-a-design-job/', 'How to price a design job from a program
 <h2>After you win it</h2>
 <p>Keep the programme you priced from as the plan, and compare the fee used with the work done as the job goes on. <a href="/guides/fee-burn/">Here’s how to tell when a fee is burning too fast</a>.</p>
 <h2>How Linework does it</h2>
-<p>In Linework you plan the job as a quote, in half days, with the people who’d do it. It works out the planned staff cost from each person’s rate, and suggests a fee that gives the margin you choose, with the mark-up it works out to beside it. Work nobody is costed for yet shows as hours still to cost, and a line underneath says which fee Studio will show. Start from a template or a copy of a similar past job, tick <strong>Include quotes</strong> in Studio to see whether the team could take it on, and switch the job to Live when you win it. <a href="/#quoting">See quoting in Linework</a>.</p>''')
+<p>In Linework you plan the job as a quote, in half days, with the people who’d do it. It works out the fee from the time planned and each person’s rate, so set rates at what you charge clients and the profit is already in the fee. Work nobody is costed for yet shows as hours still to cost, and a line underneath says which fee Studio will show. Start from a template or a copy of a similar past job, tick <strong>Include quotes</strong> in Studio to see whether the team could take it on, and switch the job to Live when you win it. <a href="/#quoting">See quoting in Linework</a>.</p>''')
 
 guide('/guides/architecture-project-programme/', 'How to write a programme for an architecture project',
       'Architecture project programme: RIBA stages & planning periods · Linework',
