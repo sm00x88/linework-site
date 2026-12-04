@@ -105,6 +105,7 @@ def page(path, title, description, main, schema_extra=None, crumbs=None):
 </main>
 
 {FOOTER}
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "9d6cba94c74745fdb527f79ac8023764"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 '''
@@ -850,12 +851,13 @@ PAGES.append(('/privacy/', page('/privacy/', 'Privacy notice · Linework',
 <li><strong>Netlify</strong> hosts this website and stores launch list sign-ups. It may process information outside the UK, under the safeguards UK data protection law requires.</li>
 <li><strong>Microsoft</strong> provides our email.</li>
 <li><strong>Google Fonts</strong> supplies the typeface, so your browser contacts Google when a page loads.</li>
+<li><strong>Cloudflare</strong> provides our website analytics.</li>
 </ul>
 <h2>Cookies and tracking</h2>
-<p>This website doesn’t use cookies, analytics or advertising trackers. When someone downloads the free template, we count the download, without recording who it was.</p>
+<p>This website doesn’t use cookies or advertising trackers. We use Cloudflare Web Analytics to see how many people visit, which pages they read and where they came from. It doesn’t use cookies, doesn’t follow you across other websites and doesn’t identify you. When someone downloads the free template, we count the download, without recording who it was.</p>
 <h2>Your rights</h2>
 <p>You can ask to see the information we hold about you, have it corrected or deleted, or object to how we use it. Email {EMAIL}. If you’re unhappy with how we’ve handled your information, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
-<p class="small-print">Last updated 3 December 2026.</p>
+<p class="small-print">Last updated 4 December 2026.</p>
 </div></section>''', crumbs=[('Home', '/'), ('Privacy', '/privacy/')])))
 
 

@@ -11,7 +11,7 @@ Edit `build.py` (page text, titles, FAQ) or `src/home.html` (the home page body)
 - Free template: `/free-programme-template/`, file `downloads/Linework-Programme-Template.xlsx` (built by `tools/make_template.py`, then recalculated in LibreOffice so its values show before Excel opens it; preview picture `img/programme-template.webp`).
 - Comparisons: `/compare/` (hub), `/compare/spreadsheets/`, `/compare/resource-guru/`, `/compare/float/`, `/compare/monday/`, `/compare/monograph/`. Competitor facts come from each company's own website, checked December 2026 (`CHECKED` in `build.py`); recheck prices and plans every few months, and keep each page fair, including when the other tool is the better choice.
 - `/about/` (no personal names).
-- `/privacy/`: privacy notice for the launch list and enquiries. Update it if the site starts using cookies, analytics or a new service that handles visitors' details.
+- `/privacy/`: privacy notice for the launch list, enquiries and analytics. Update it if the site starts using cookies, analytics or a new service that handles visitors' details.
 - Quoting is a headline feature (Sam, 3 Dec): home hero, two Quote blocks (`#quoting`, pictures `img/quote.webp` and `img/include-quotes.webp`, taken from the demo studio), an FAQ, and the "Quotes and fees" row in comparisons.
 
 ## Launch registrations and template downloads
@@ -19,3 +19,7 @@ Edit `build.py` (page text, titles, FAQ) or `src/home.html` (the home page body)
 The launch sign-up form (`cta()` in `build.py`) is a Netlify Form named `launch`, with a honeypot field `website`. Sign-ups appear in the Netlify dashboard under Forms, which can export them as CSV, and a form notification emails each one to hello@lineworkstudio.co.uk. Form detection must stay switched on in the project's Forms settings. `site.js` submits the form without leaving the page; without JavaScript it goes to `/launch-thanks/`.
 
 Netlify builds a public-only directory (`tools/stage_site.py`) and deploys the function in `netlify/functions`. The template button records anonymous download requests in the Netlify Blobs store `template-downloads`, grouped by UTC date. The direct workbook URL remains available. Launch emails are sent separately.
+
+## Analytics
+
+Cloudflare Web Analytics (cookieless, no banner needed). The beacon script is added before `</body>` in `page()` in `build.py`, so every built page has it. Visits show in the Cloudflare dashboard under Web Analytics for lineworkstudio.co.uk.
