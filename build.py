@@ -29,7 +29,7 @@ HEADER = f'''<header class="top"><div class="wrap">
 FOOTER = f'''<footer><div class="wrap">
  <div class="foot-cols">
   <div><h4>Who it’s for</h4><a href="/architects/">Architects</a><a href="/interior-designers/">Interior designers</a><a href="/landscape-architects/">Landscape architects</a><a href="/graphic-design-studios/">Graphic and brand studios</a></div>
-  <div><h4>Guides</h4><a href="/guides/architecture-project-management-software/">Choosing architecture software</a><a href="/free-programme-template/">Free programme template</a><a href="/resource-planning/">Resource planning</a><a href="/guides/pricing-a-design-job/">Pricing a job</a><a href="/guides/architecture-project-programme/">Architecture programmes</a><a href="/guides/staff-capacity-planning/">Staff capacity</a><a href="/guides/fee-burn/">Fee burn</a><a href="/guides/half-day-planning/">Planning in half days</a></div>
+  <div><h4>Guides</h4><a href="/guides/architecture-project-management-software/">Choosing architecture software</a><a href="/free-programme-template/">Free programme template</a><a href="/guides/feast-or-famine/">Feast or famine</a><a href="/resource-planning/">Resource planning</a><a href="/guides/pricing-a-design-job/">Pricing a job</a><a href="/guides/architecture-project-programme/">Architecture programmes</a><a href="/guides/staff-capacity-planning/">Staff capacity</a><a href="/guides/fee-burn/">Fee burn</a><a href="/guides/half-day-planning/">Planning in half days</a></div>
   <div><h4>Compare</h4><a href="/compare/spreadsheets/">vs a spreadsheet</a><a href="/compare/resource-guru/">vs Resource Guru</a><a href="/compare/float/">vs Float</a><a href="/compare/monday/">vs monday.com</a><a href="/compare/monograph/">vs Monograph</a></div>
   <div><h4>Linework</h4><a href="/about/">About</a><a href="/no-subscription/">No subscription</a><a href="{GUIDE}">User guide (PDF)</a><a href="mailto:{EMAIL}">Get in touch</a><a href="/privacy/">Privacy</a></div>
  </div>
@@ -371,6 +371,7 @@ COMPARE = [  # (slug, short name, page link text)
     ('monograph', 'Monograph', 'Linework vs Monograph'),
 ]
 GUIDES = [  # (path, title, one-line description)
+    ('/guides/feast-or-famine/', 'How to stop feast or famine in a design studio', 'Why studios swing between too busy and too quiet, and eight habits that smooth the workload and the cash flow behind it.'),
     ('/guides/architecture-project-management-software/', 'Choosing project software for an architecture practice', 'A UK buyer’s guide: the four kinds of architectural project software, what to look for, costs and how to choose.'),
     ('/free-programme-template/', 'Free project programme template (Excel)', 'A ready-made programme for an architecture job (RIBA stages) or a general design job. Dates work themselves out.'),
     ('/guides/pricing-a-design-job/', 'How to price a design job from a programme', 'Build the fee from the work: tasks, people, cost rates, contingency and margin, with a worked example.'),
@@ -649,6 +650,39 @@ def guide(path, h1, title, desc, lead, body):
     PAGES.append((path, page(path, title, desc, main, [article_ld(path, h1, desc)],
                              crumbs=[('Home', '/'), ('Guides', '/guides/'), (h1, path)])))
 
+
+guide('/guides/feast-or-famine/', 'How to stop feast or famine in a design studio',
+      'How to stop feast or famine in an architecture or design studio · Linework',
+      'Why design studios swing between too busy and too quiet, and eight practical habits that smooth the workload and the cash flow that follows it.',
+      'Too busy to take on more, then suddenly too quiet to cover the bills. Most studios know the cycle. Here’s why it happens, and the habits that smooth it out.',
+      '''<h2>Why it happens</h2>
+<p>When everyone is busy delivering, nobody is winning the next work. Projects then finish around the same time, the pipeline is thin, and the scramble starts again. Underpriced jobs make the busy months feel broke, and slipped stages push payments back. None of it is bad luck: it’s what happens when nobody can see the next few months clearly.</p>
+<h2>1. Look 8 to 12 weeks ahead, every week</h2>
+<p>Compare each person’s available time with the work they’re booked on, week by week. A gap eight weeks out is an early warning with time to act. The same gap next Monday is a problem. Fifteen minutes at the weekly resource meeting is enough (<a href="/guides/staff-capacity-planning/">how to plan staff capacity</a>).</p>
+<h2>2. Keep an honest pipeline</h2>
+<p>Keep won work and possible work apart. If your won work runs out in six weeks and fee proposals usually take four to eight weeks to turn into instructions, the time to chase new work is now, not when the team runs out of drawings.</p>
+<h2>3. Keep winning work while you’re busy</h2>
+<p>Put a small, fixed slot in the diary for business development every week, and protect it when things get hectic. That’s exactly when it’s easiest to drop, and exactly what causes the quiet months later.</p>
+<h2>4. Stagger start dates when work lands together</h2>
+<p>When several jobs are won at once, agree start dates the team can actually meet. Before you promise one, check who would be over-booked if the quote is won. A job that starts a month later but runs smoothly is better for everyone than one that starts now and stalls.</p>
+<h2>5. Price from the plan</h2>
+<p>Underpriced work is how a studio ends up busy and broke at the same time. Price each fee proposal from the stages, the people and their rates, not from memory or the last similar job (<a href="/guides/pricing-a-design-job/">how to price a job from a programme</a>).</p>
+<h2>6. Watch fees while jobs are live</h2>
+<p>Compare fee used with work done on every live job, every week or two. A job using its fee too fast is lost income in slow motion. Caught at 40% done, it can be fixed or an additional fee agreed. At 100%, it can’t (<a href="/guides/fee-burn/">how to tell when a fee is burning too fast</a>).</p>
+<h2>7. Bill as stages finish</h2>
+<p>Agree stage payments in the appointment, and invoice as each stage completes. A programme tells you when each stage should finish, so you can see which invoices are coming and spot when a slipping stage will push one back.</p>
+<h2>8. Keep a cushion</h2>
+<p>Even with all of the above, work comes in waves. Many practices aim to keep a reserve to cover a few months of fixed costs. Your accountant can help you set the right figure for your studio.</p>
+<h2>How Linework helps, and what it doesn’t do</h2>
+<p>Linework is a planning tool, not accounting software. It doesn’t do invoices or know what’s been paid. What it does is make habits 1 to 7 easy:</p>
+<ul class="ticks">
+<li>The studio view shows every person across every job for the weeks ahead, so quiet weeks show up early.</li>
+<li>Won work and quotes are kept apart in the fee pipeline, and “Include quotes” shows the studio as if you’d won.</li>
+<li>Fee proposals are priced from the programme, using each person’s rate.</li>
+<li>The Fees view lists every live job’s fee used against progress, worst first.</li>
+<li>Every job has a programme by stage, so you know when each stage, and each invoice, is due.</li>
+</ul>
+<p>Steadier work, steadier cash flow. <a href="/">See how Linework works</a>.</p>''')
 
 guide('/guides/pricing-a-design-job/', 'How to price a design job from a programme',
       'How to price a design job: work out a fee from the programme · Linework',
