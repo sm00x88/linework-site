@@ -29,7 +29,7 @@ HEADER = f'''<header class="top"><div class="wrap">
 FOOTER = f'''<footer><div class="wrap">
  <div class="foot-cols">
   <div><h4>Who it’s for</h4><a href="/architects/">Architects</a><a href="/interior-designers/">Interior designers</a><a href="/landscape-architects/">Landscape architects</a><a href="/graphic-design-studios/">Graphic and brand studios</a></div>
-  <div><h4>Guides</h4><a href="/free-programme-template/">Free programme template</a><a href="/resource-planning/">Resource planning</a><a href="/guides/pricing-a-design-job/">Pricing a job</a><a href="/guides/architecture-project-programme/">Architecture programmes</a><a href="/guides/staff-capacity-planning/">Staff capacity</a><a href="/guides/fee-burn/">Fee burn</a><a href="/guides/half-day-planning/">Planning in half days</a></div>
+  <div><h4>Guides</h4><a href="/guides/architecture-project-management-software/">Choosing architecture software</a><a href="/free-programme-template/">Free programme template</a><a href="/resource-planning/">Resource planning</a><a href="/guides/pricing-a-design-job/">Pricing a job</a><a href="/guides/architecture-project-programme/">Architecture programmes</a><a href="/guides/staff-capacity-planning/">Staff capacity</a><a href="/guides/fee-burn/">Fee burn</a><a href="/guides/half-day-planning/">Planning in half days</a></div>
   <div><h4>Compare</h4><a href="/compare/spreadsheets/">vs a spreadsheet</a><a href="/compare/resource-guru/">vs Resource Guru</a><a href="/compare/float/">vs Float</a><a href="/compare/monday/">vs monday.com</a><a href="/compare/monograph/">vs Monograph</a></div>
   <div><h4>Linework</h4><a href="/about/">About</a><a href="/no-subscription/">No subscription</a><a href="{GUIDE}">User guide (PDF)</a><a href="mailto:{EMAIL}">Get in touch</a><a href="/privacy/">Privacy</a></div>
  </div>
@@ -188,7 +188,8 @@ FAQ_LD = {"@type": "FAQPage", "mainEntity": [
 RELATED_ALL = [("Linework for architects", "/architects/"), ("Linework for interior designers", "/interior-designers/"),
                ("Linework for landscape architects", "/landscape-architects/"), ("Linework for graphic and brand studios", "/graphic-design-studios/"),
                ("Resource planning for small design studios: a guide", "/resource-planning/"), ("Project planning software with no subscription", "/no-subscription/"),
-               ("Free project programme template (Excel)", "/free-programme-template/"), ("How Linework compares", "/compare/")]
+               ("Free project programme template (Excel)", "/free-programme-template/"), ("How Linework compares", "/compare/"),
+               ("Choosing project software for an architecture practice", "/guides/architecture-project-management-software/")]
 
 
 def related(skip):
@@ -203,14 +204,14 @@ VIDEO_LD = {"@type": "VideoObject", "name": "From a slipped survey to a revised 
             "description": "Move a survey, see linked work shift and hand work to someone with capacity.",
             "thumbnailUrl": SITE + "/img/survey-demo.webp", "uploadDate": "2026-12-03", "duration": "PT23S",
             "contentUrl": SITE + "/img/survey-demo.mp4", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-GB"}
-PAGES.append(('/', page('/', 'Linework · Resource planning software for design studios',
+PAGES.append(('/', page('/', 'Linework · Project planning software for architects & design studios',
                         'Quoting, resource planning and programme software for design studios. Price jobs from the plan, see who’s free and track fee burn. Windows and Mac, no subscription.',
                         home, [FAQ_LD, VIDEO_LD])))
 
 # ---------------------------------------------------------------- Architects
-PAGES.append(('/architects/', page('/architects/', 'Resource planning & programme software for architects · Linework',
-    'Programme and resource planning software for architects. Plan RIBA stages and planning applications, see who’s free and track fees. No subscription.',
-    landing('For architects', 'Resource planning and programme software for architects',
+PAGES.append(('/architects/', page('/architects/', 'Project software for architects: programmes, resourcing & fees · Linework',
+    'Architectural project software for UK practices: programme RIBA stages and planning applications, quote from the plan, see who’s free and track fees. No subscription.',
+    landing('For architects', 'Project software for architects: programmes, people and fees',
             'Linework was born in an architectural studio. Programme each job from appointment to planning submission and tender, see your whole team across every job, and know whether each fee is holding up.',
             'programme-chart.webp', 'A Linework programme for an architectural project, with tasks, milestones and who is doing what',
             [('Programmes that follow the way architects work', [
@@ -370,6 +371,7 @@ COMPARE = [  # (slug, short name, page link text)
     ('monograph', 'Monograph', 'Linework vs Monograph'),
 ]
 GUIDES = [  # (path, title, one-line description)
+    ('/guides/architecture-project-management-software/', 'Choosing project software for an architecture practice', 'A UK buyer’s guide: the four kinds of architectural project software, what to look for, costs and how to choose.'),
     ('/free-programme-template/', 'Free project programme template (Excel)', 'A ready-made programme for an architecture job (RIBA stages) or a general design job. Dates work themselves out.'),
     ('/guides/pricing-a-design-job/', 'How to price a design job from a programme', 'Build the fee from the work: tasks, people, cost rates, contingency and margin, with a worked example.'),
     ('/resource-planning/', 'Resource planning for small design studios', 'Six habits that keep a studio’s work, people and fees in step.'),
@@ -797,6 +799,69 @@ guide('/guides/half-day-planning/', 'Planning in half days',
 <p>Estimate in days as you do now, then split into halves where it matters: meetings, short reviews and part-time days. You don’t need to plan the whole year to the half day; the next few weeks are where it counts.</p>
 <h2>How Linework does it</h2>
 <p>Every task in Linework is planned in mornings and afternoons, around each person’s working pattern, leave and UK bank holidays, and the studio view adds it up across every job. <a href="/">See how Linework works</a>.</p>''')
+
+# ---------------------------------------------------------------- Pillar: choosing architecture project software (8 Dec 2026)
+_ap_path = '/guides/architecture-project-management-software/'
+_ap_faq = [
+    ("What is the best project management software for architects?",
+     "It depends on the job you need doing. Practice-management suites (such as Monograph, Synergy or Deltek) suit firms that want timesheets, invoicing and accounts in one system. General resource schedulers (such as Float or Resource Guru) suit teams that only need to see who is booked when. A programming and resource-planning tool like Linework suits small and mid-sized practices that want a proper programme for each job, the whole team in view and a clear answer on fees, without timesheets."),
+    ("Is there project software for architects without a subscription?",
+     "Yes. Linework is sold as a one-off licence with a year of updates, and keeps working after that. Most other tools are monthly or yearly subscriptions, priced per person or by the size of the firm."),
+    ("Can project software follow the RIBA Plan of Work stages?",
+     "Some can. Look for templates or sections for RIBA Stages 0–7, milestones for things like the planning submission and tender issue, and the ability to split the fee by stage. Linework has templates for a planning application and RIBA Stages 0–4."),
+    ("Do architects need timesheets to manage projects?",
+     "Not to plan them. Timesheets record what happened; a programme and a resource plan decide what will happen. Many small practices plan the work and check fees against progress without asking the team to log every hour."),
+    ("Is architecture project software the same as CAD or BIM software?",
+     "No. CAD and BIM tools (such as Revit, ArchiCAD or Vectorworks) are for drawing and modelling the building. Project software is for running the job: who does what, when, and whether the fee holds up."),
+]
+_ap_faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _ap_faq]}
+_ap_body = '''<h2>Four kinds of “architectural project software”</h2>
+<p>Search for architectural project software and you’ll find four quite different things under one name. Knowing which one you need saves a lot of demos.</p>
+<ul class="ticks">
+<li><strong>Design and drawing (CAD and BIM).</strong> Revit, ArchiCAD, Vectorworks and the like. They model the building. They don’t plan the people.</li>
+<li><strong>Practice management.</strong> Timesheets, invoicing, project accounting and links to accounts software, often with resourcing included. Examples include Monograph, Synergy and Deltek. Thorough, but they ask the whole team to record their time, and they’re usually priced by the size of the firm.</li>
+<li><strong>Programming and resource planning.</strong> A programme for each job, the whole team across every job, and whether each fee is on track. Linework is in this group, alongside general schedulers such as Float and Resource Guru, which aren’t made for architects but are widely used.</li>
+<li><strong>Collaboration and document control.</strong> Sharing drawings with consultants and contractors, issue sheets and approvals. Usually a separate system, often chosen by the client or contractor.</li>
+</ul>
+<p>Most small and mid-sized practices feel the pain first in the third group: “who’s free?”, “when can we start?” and “is this job losing money?”. That’s what the rest of this guide focuses on.</p>
+<h2>What a UK practice should look for</h2>
+<ul class="ticks">
+<li><strong>RIBA stages and UK planning.</strong> Templates or sections for the RIBA Plan of Work, and room for pre-application advice, validation and the 8-, 13- or 16-week determination periods.</li>
+<li><strong>Real working time.</strong> UK bank holidays, office closures, leave and part-time patterns, so dates are dates the team can hit.</li>
+<li><strong>The right level of detail.</strong> Hours are too fine to plan with and weeks too coarse. Half days match how designers split their time (<a href="/guides/half-day-planning/">why half days work</a>).</li>
+<li><strong>Every person across every job.</strong> One view that shows who’s over-booked, when, and who has room, without opening ten files.</li>
+<li><strong>Quoting from the plan.</strong> Price a fee proposal from the stages, people and rates, then check you could start it if you win (<a href="/guides/pricing-a-design-job/">pricing a job from a programme</a>).</li>
+<li><strong>Fees against progress.</strong> Fee used compared with work done, job by job, while there’s still time to act (<a href="/guides/fee-burn/">spotting fee burn</a>).</li>
+<li><strong>A programme the client can read.</strong> A clean PDF with your practice logo.</li>
+<li><strong>Timesheets: required or optional?</strong> Decide whether you want them before you choose. Some tools don’t work without them.</li>
+<li><strong>Where your data lives.</strong> In the cloud with the supplier, or on your own computers and network.</li>
+<li><strong>How you pay.</strong> Per person per month, by firm size, or once.</li>
+<li><strong>Time to set up.</strong> If it takes a consultant and a month, it may never be used.</li>
+</ul>
+<h2>What it costs</h2>
+<p>As a guide, checked in December 2026: general resource schedulers are typically priced per person on the schedule, roughly $5–12 a person a month; practice-management suites are usually priced by firm size, from tens to hundreds of pounds or dollars a month, and some only quote after a demo. Linework is a one-off licence per person who signs in, and you can plan people who never open it at no extra cost. See <a href="/compare/">how Linework compares</a> for details from each supplier’s own website.</p>
+<h2>A quick way to choose</h2>
+<ol class="steps">
+<li>Write down the three questions you can’t answer quickly today, for example “who’s free in March?”.</li>
+<li>Take one real current job and one real fee proposal.</li>
+<li>Put both into each tool you’re trialling, with the people on them.</li>
+<li>Use it in one real Monday resource meeting.</li>
+<li>Keep the one the team actually opens the following week.</li>
+</ol>
+<h2>Where Linework fits</h2>
+<p><a href="/architects/">Linework</a> was born in an architectural studio. It gives every job a programme in half days (with templates for a planning application and RIBA Stages 0–4), shows every person across every job with over-booked weeks in red, prices fee proposals from the plan, and tells you which fees are burning too fast. It runs on your own Windows and Mac computers, with no timesheets and no subscription.</p>
+<p>It isn’t practice-management software: there’s no invoicing, accounts link or timesheet system. If you need those in the same place, a practice-management suite is the better choice, and we say so on our <a href="/compare/monograph/">comparison with Monograph</a>.</p>
+<h2>Questions architects ask</h2>
+<div class="faq">''' + ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in _ap_faq) + '''</div>
+<h2>Free tools to start with</h2>
+''' + links_list([("Free project programme template (Excel, RIBA stages)", "/free-programme-template/"), ("How to write a programme for an architecture project", "/guides/architecture-project-programme/"), ("How to plan staff capacity in a small design studio", "/guides/staff-capacity-planning/")])
+_ap_desc = 'A UK buyer’s guide to architecture project management software: CAD vs practice management vs resource planning, what to look for (RIBA stages, capacity, fees), costs and how to choose.'
+PAGES.append((_ap_path, page(_ap_path, 'Architecture project management software: a UK buyer’s guide · Linework', _ap_desc,
+    hero('Buyer’s guide', 'Choosing project software for an architecture practice',
+         'Architectural project software means different things to different people. Here’s how the kinds differ, what a UK practice should look for, what it costs, and a quick way to choose.', False)
+    + f'''<section><div class="wrap prose">{_ap_body}</div></section>{cta()}''',
+    [article_ld(_ap_path, 'Choosing project software for an architecture practice', _ap_desc), _ap_faq_ld],
+    crumbs=[('Home', '/'), ('Guides', '/guides/'), ('Architecture project software', _ap_path)])))
 
 # Guides hub
 _gcards = ''.join(f'<a class="card link-card" href="{p}"><h3>{t}</h3><p>{d}</p></a>' for p, t, d in GUIDES)
